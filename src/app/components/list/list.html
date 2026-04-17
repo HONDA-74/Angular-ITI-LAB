@@ -1,0 +1,28 @@
+<div class="tabs-bar">
+  @for (tab of tabs; track tab.id) {
+    <button class="tab-btn" [class.active]="activeTab === tab.id" (click)="selectTab(tab.id)">
+      {{ tab.label }}
+      <span class="tab-count">{{ countFor(tab.id) }}</span>
+    </button>
+  }
+</div>
+
+<div class="tab-panel">
+  @if (filteredTasks.length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">◻</div>
+      <p>// no tasks here</p>
+    </div>
+  } @else {
+    @for (task of filteredTasks; track task.id) {
+      <div class="cards">
+        <app-card
+          [task]="task"
+          (deleteTask)="onDelete($event)"
+          (toggleDone)="onToggle($event)"
+          (updateTask)="onUpdate($event)"
+        ></app-card>
+      </div>
+    }
+  }
+</div>

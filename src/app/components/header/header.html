@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-lg app-navbar">
+  <div class="container-fluid">
+
+
+    <a class="navbar-brand app-navbar__brand" routerLink="/">
+      <span class="brand-prefix">///</span> Task Manager
+    </a>
+
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarContent"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a
+            class="nav-link app-navbar__link"
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link app-navbar__link"
+            routerLink="/tasks"
+            routerLinkActive="active"
+          >
+            Tasks
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link app-navbar__link"
+            routerLink="/about"
+            routerLinkActive="active"
+          >
+            About
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link app-navbar__link"
+            routerLink="/contact"
+            routerLinkActive="active"
+          >
+            Contact
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>

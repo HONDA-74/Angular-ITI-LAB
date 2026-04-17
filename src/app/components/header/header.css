@@ -1,0 +1,96 @@
+.app-navbar {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 80px;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+
+.app-navbar__brand {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.app-navbar__brand:hover {
+  color: var(--accent);
+}
+
+.brand-prefix {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent-glow);
+}
+
+
+.app-navbar__link {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 6px 14px !important;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.app-navbar__link:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-hover);
+  border-color: var(--border);
+}
+
+.app-navbar__link.active {
+  color: var(--accent) !important;
+  text-shadow: 0 0 6px var(--accent-glow);
+}
+
+
+.navbar-nav {
+  gap: 6px;
+}
+
+
+.navbar-toggler {
+  border: 1px solid var(--border);
+  box-shadow: none !important;
+}
+
+.navbar-toggler:focus {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+
+.navbar-toggler-icon {
+  background-image: none;
+}
+
+
+@media (max-width: 991px) {
+  .app-navbar {
+    padding: 0 20px;
+    height: auto;
+  }
+
+  .navbar-collapse {
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+  }
+
+  .app-navbar__link {
+    display: block;
+    width: 100%;
+    padding: 10px 16px !important;
+  }
+
+  .app-navbar__link.active {
+    border-left: 2px solid var(--accent);
+  }
+}

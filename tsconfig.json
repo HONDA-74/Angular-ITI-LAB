@@ -3,23 +3,23 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "strict": true,
-    "noImplicitOverride": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "skipLibCheck": true,
-    "isolatedModules": true,
-    "experimentalDecorators": true,
-    "importHelpers": true,
-    "target": "ES2022",
-    "module": "preserve"
+    "strict": true, // type checking
+    "noImplicitOverride": true, // should use override keyword when overriding a method
+    "noPropertyAccessFromIndexSignature": true, // disallow property access via an index signature ["propertyName"]
+    "noImplicitReturns": true, // should return in every case
+    "noFallthroughCasesInSwitch": true, // should add break in switch cases
+    "skipLibCheck": true, // skip type checking of declaration files (node_modules)
+    "isolatedModules": true, // ensure that each file can be safely transpiled without relying on other imports
+    "experimentalDecorators": true, // enable decorators
+    "importHelpers": true, // reduce bundle size by using tslib helpers
+    "target": "ES2022", // version of JavaScript to compile to
+    "module": "preserve" // module code generation method (preserve, commonjs)
   },
   "angularCompilerOptions": {
-    "enableI18nLegacyMessageIdFormat": false,
-    "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true,
-    "strictTemplates": true
+    "enableI18nLegacyMessageIdFormat": false, // use new message id format for i18n (translation)
+    "strictInjectionParameters": true, // ensure that all dependencies are explicitly typed and can be resolved
+    "strictInputAccessModifiers": true, // disallow private and protected access modifiers on @Input properties
+    "strictTemplates": true // enable strict type checking in Angular templates
   },
   "files": [],
   "references": [

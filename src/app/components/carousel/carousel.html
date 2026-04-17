@@ -1,0 +1,16 @@
+<div class="carousel">
+  <div class="carousel-track" [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+    <img [src]="images[0]" alt="slide" />
+    <img [src]="images[1]" alt="slide" />
+    <img [src]="images[2]" alt="slide" />
+  </div>
+
+  <div class="carousel-dots">
+    <button (click)="goTo(0)" [class.active]="currentIndex === 0"></button>
+    <button (click)="goTo(1)" [class.active]="currentIndex === 1"></button>
+    <button (click)="goTo(2)" [class.active]="currentIndex === 2"></button>
+  </div>
+
+  <button class="prev" (click)="prev()">❮</button>
+  <button class="next" (click)="next()">❯</button>
+</div>
