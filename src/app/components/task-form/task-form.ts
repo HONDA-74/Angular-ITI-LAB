@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Task, AppError } from '../../types';
+import { Task, AppError, NotificationType } from '../../types';
 import { v4 as uuidv4 } from 'uuid';
 
 function generateShortId(): string {
@@ -25,7 +25,7 @@ export class TaskForm {
 
   @Output() sendTaskToParent = new EventEmitter<Task>();
 
-  @Output() notify = new EventEmitter<{ message: string; type: 'error' }>();
+  @Output() notify = new EventEmitter<{ message: string; type: NotificationType }>();
 
   onSubmit(event: Event): void {
     event.preventDefault();

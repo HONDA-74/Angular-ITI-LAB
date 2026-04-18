@@ -7,12 +7,12 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  pointer-events: none;   /* wrapper invisible to mouse */
+  pointer-events: none;
   min-width: 300px;
   max-width: 380px;
 }
 
-/* ── Individual Toast ──────────────────────────────── */
+
 .toast-item {
   display: flex;
   align-items: center;
@@ -22,9 +22,8 @@
   font-size: 12px;
   letter-spacing: 0.02em;
   border: 1px solid transparent;
-  pointer-events: all;      /* toasts respond to clicks */
+  pointer-events: all;
 
-  /* Start hidden, slid to the right */
   opacity: 0;
   transform: translateX(24px);
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -35,7 +34,7 @@
   transform: translateX(0);
 }
 
-/* ── Type Variants ─────────────────────────────────── */
+
 .toast-success {
   background: rgba(57, 255, 20, 0.08);
   border-color: rgba(57, 255, 20, 0.25);
@@ -60,14 +59,13 @@
   color: #60a5fa;
 }
 
-/* ── Icon ──────────────────────────────────────────── */
+
 .toast-icon {
   font-size: 14px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
-/* ── Message ───────────────────────────────────────── */
 .toast-message {
   flex: 1;
   line-height: 1.4;
@@ -75,7 +73,7 @@
   font-size: 12px;
 }
 
-/* ── Close Button ──────────────────────────────────── */
+
 .toast-close {
   background: transparent;
   border: none;

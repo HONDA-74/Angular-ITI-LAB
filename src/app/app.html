@@ -10,9 +10,8 @@
   <main class="content">
     <app-list
       [tasks]="tasks"
-      (deleteTask)="deleteTask($event)"
-      (toggleDone)="toggleDone($event)"
-      (updateTask)="updateTask($event)"
+      (tasksChange)="tasks = $event"
+      (notify)="addNotification($event.message, $event.type)"
     ></app-list>
   </main>
 

@@ -1,28 +1,72 @@
 <div class="tabs-bar">
   @for (tab of tabs; track tab.id) {
-    <button class="tab-btn" [class.active]="activeTab === tab.id" (click)="selectTab(tab.id)">
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === tab.id"
+      (click)="selectTab(tab.id)"
+    >
       {{ tab.label }}
-      <span class="tab-count">{{ countFor(tab.id) }}</span>
+
+      <span class="tab-count">
+        {{
+          tab.id === 'all'
+            ? getAllCount()
+            : tab.id === 'pending'
+            ? getPendingCount()
+            : getCompletedCount()
+        }}
+      </span>
     </button>
   }
 </div>
 
-<div class="tab-panel">
-  @if (filteredTasks.length === 0) {
+<!-- ALL -->
+@if (activeTab === 'all') {
+  @if (tasks.length === 0) {
     <div class="empty-state">
-      <div class="empty-icon">◻</div>
-      <p>// no tasks here</p>
+      <div class="empty-icon">📭</div>
+      <p>No tasks yet</p>
     </div>
   } @else {
-    @for (task of filteredTasks; track task.id) {
-      <div class="cards">
-        <app-card
-          [task]="task"
-          (deleteTask)="onDelete($event)"
-          (toggleDone)="onToggle($event)"
-          (updateTask)="onUpdate($event)"
-        ></app-card>
-      </div>
-    }
+    <app-all-tasks
+      [tasks]="tasks"
+      (deleteTask)="onDelete($event)"
+      (toggleDone)="onToggle($event)"
+      (updateTask)="onUpdate($event)"
+    ></app-all-tasks>
   }
-</div>
+}
+
+<!-- PENDING -->
+@if (activeTab === 'pending') {
+  @if (tasks.filter(t => !t.completed).length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">🕒</div>
+      <p>No pending tasks</p>
+    </div>
+  } @else {
+    <app-pending-tasks
+      [tasks]="tasks"
+      (deleteTask)="onDelete($event)"
+      (toggleDone)="onToggle($event)"
+      (updateTask)="onUpdate($event)"
+    ></app-pending-tasks>
+  }
+}
+
+<!-- COMPLETED -->
+@if (activeTab === 'completed') {
+  @if (tasks.filter(t => t.completed).length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">✅</div>
+      <p>No completed tasks</p>
+    </div>
+  } @else {
+    <app-completed-tasks
+      [tasks]="tasks"
+      (deleteTask)="onDelete($event)"
+      (toggleDone)="onToggle($event)"
+      (updateTask)="onUpdate($event)"
+    ></app-completed-tasks>
+  }
+}
