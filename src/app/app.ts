@@ -34,4 +34,6 @@ export class App {
   removeNotification(id: string) {
     this.notifications = this.notifications.filter((n) => n.id !== id);
   }
+
+
 }

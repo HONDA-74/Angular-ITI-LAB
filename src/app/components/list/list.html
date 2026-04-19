@@ -20,7 +20,7 @@
   }
 </div>
 
-<!-- ALL -->
+
 @if (activeTab === 'all') {
   @if (tasks.length === 0) {
     <div class="empty-state">
@@ -37,7 +37,7 @@
   }
 }
 
-<!-- PENDING -->
+
 @if (activeTab === 'pending') {
   @if (tasks.filter(t => !t.completed).length === 0) {
     <div class="empty-state">
