@@ -9,8 +9,7 @@
 <div class="app-container">
   <main class="content">
     <app-list
-      [tasks]="tasks"
-      (tasksChange)="tasks = $event"
+      [task]="task"
       (notify)="addNotification($event.message, $event.type)"
     ></app-list>
   </main>

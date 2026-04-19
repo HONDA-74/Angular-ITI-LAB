@@ -15,25 +15,21 @@ import { v4 as uuidv4 } from 'uuid';
   styleUrl: './app.css',
 })
 export class App {
-  tasks: Task[] = [];
+  task: Task | null = null;
+
   notifications: Notification[] = [];
 
   addTask(task: Task): void {
-    this.tasks = [...this.tasks, task];
-    this.addNotification('Task added successfully!', 'success');
+    this.task = { ...task };
   }
 
-  addNotification(message: string, type: NotificationType) {
+  addNotification(message: string, type: NotificationType): void {
     const id = uuidv4().split('-')[0];
-
     this.notifications = [...this.notifications, { id, message, type }];
-
     setTimeout(() => this.removeNotification(id), 3000);
   }
 
-  removeNotification(id: string) {
+  removeNotification(id: string): void {
     this.notifications = this.notifications.filter((n) => n.id !== id);
   }
-
-
 }

@@ -1,5 +1,5 @@
 <div class="cards">
-  @for (task of tasks.filter((t) => !t.completed); track task.id) {
+  @for (task of filtered; track task.id) {
     <app-card
       [task]="task"
       (deleteTask)="deleteTask.emit($event)"

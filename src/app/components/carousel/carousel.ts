@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-carousel',
   templateUrl: './carousel.html',
   styleUrl: './carousel.css',
+  changeDetection : ChangeDetectionStrategy.OnPush
 })
 export class Carousel {
   currentIndex: number = 0;

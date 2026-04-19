@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Task, AppError, NotificationType } from '../../types';
 import { v4 as uuidv4 } from 'uuid';
@@ -12,6 +12,7 @@ function generateShortId(): string {
   imports: [FormsModule],
   templateUrl: './task-form.html',
   styleUrl: './task-form.css',
+  changeDetection : ChangeDetectionStrategy.OnPush
 })
 export class TaskForm {
   title = '';

@@ -1,4 +1,4 @@
-import { Component , Input} from '@angular/core';
+import { Component} from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
@@ -7,7 +7,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header {
+export class Header{
+  timer = new Date().toLocaleTimeString();
 
-
+  ngOnInit() {
+    setInterval(() => {
+      const now = new Date().toLocaleTimeString();
+      this.timer = now;
+    }, 1000);
+  }
 }

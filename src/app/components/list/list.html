@@ -6,20 +6,12 @@
       (click)="selectTab(tab.id)"
     >
       {{ tab.label }}
-
       <span class="tab-count">
-        {{
-          tab.id === 'all'
-            ? getAllCount()
-            : tab.id === 'pending'
-            ? getPendingCount()
-            : getCompletedCount()
-        }}
+        {{ tab.id === 'all' ? allCount : tab.id === 'pending' ? pendingCount : completedCount }}
       </span>
     </button>
   }
 </div>
-
 
 @if (activeTab === 'all') {
   @if (tasks.length === 0) {
@@ -33,13 +25,13 @@
       (deleteTask)="onDelete($event)"
       (toggleDone)="onToggle($event)"
       (updateTask)="onUpdate($event)"
+      (notify)="notify.emit($event)"
     ></app-all-tasks>
   }
 }
 
-
 @if (activeTab === 'pending') {
-  @if (tasks.filter(t => !t.completed).length === 0) {
+  @if (pendingCount === 0) {
     <div class="empty-state">
       <div class="empty-icon">🕒</div>
       <p>No pending tasks</p>
@@ -50,13 +42,13 @@
       (deleteTask)="onDelete($event)"
       (toggleDone)="onToggle($event)"
       (updateTask)="onUpdate($event)"
+      (notify)="notify.emit($event)"
     ></app-pending-tasks>
   }
 }
 
-<!-- COMPLETED -->
 @if (activeTab === 'completed') {
-  @if (tasks.filter(t => t.completed).length === 0) {
+  @if (completedCount === 0) {
     <div class="empty-state">
       <div class="empty-icon">✅</div>
       <p>No completed tasks</p>
@@ -67,6 +59,7 @@
       (deleteTask)="onDelete($event)"
       (toggleDone)="onToggle($event)"
       (updateTask)="onUpdate($event)"
+      (notify)="notify.emit($event)"
     ></app-completed-tasks>
   }
 }

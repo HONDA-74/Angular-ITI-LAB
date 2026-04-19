@@ -1,5 +1,13 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Task } from '../../types';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  OnChanges,
+  SimpleChanges,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import { Task, NotificationType } from '../../types';
 import { AllTasks } from '../tabs/all-tasks/all-tasks';
 import { PendingTasks } from '../tabs/pending-tasks/pending-tasks';
 import { CompletedTasks } from '../tabs/completed-tasks/completed-tasks';
@@ -9,12 +17,14 @@ import { CompletedTasks } from '../tabs/completed-tasks/completed-tasks';
   imports: [AllTasks, PendingTasks, CompletedTasks],
   templateUrl: './list.html',
   styleUrl: './list.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class List {
-  @Input() tasks: Task[] = [];
+export class List implements OnChanges {
+  @Input() task: Task | null = null;
 
-  @Output() tasksChange = new EventEmitter<Task[]>();
-  @Output() notify = new EventEmitter<{ message: string; type: any }>();
+  @Output() notify = new EventEmitter<{ message: string; type: NotificationType }>();
+
+  tasks: Task[] = [];
 
   activeTab: 'all' | 'pending' | 'completed' = 'all';
 
@@ -22,53 +32,56 @@ export class List {
     { id: 'all', label: 'All Tasks' },
     { id: 'pending', label: 'Pending' },
     { id: 'completed', label: 'Completed' },
-  ];
+  ] as const;
 
-  selectTab(id: any) {
+  ngOnChanges(changes: SimpleChanges) {
+    const change = changes['task'];
+
+    if (!change || change.currentValue === null) return;
+
+    const incoming: Task = change.currentValue;
+
+    this.tasks = [...this.tasks, incoming];
+    this.notify.emit({ message: `"${incoming.title}" created`, type: 'success' });
+  }
+
+  selectTab(id: 'all' | 'pending' | 'completed') {
     this.activeTab = id;
   }
 
   onDelete(id: string) {
-    const task = this.tasks.find((t) => t.id === id);
-    const updated = this.tasks.filter((t) => t.id !== id);
+    const target = this.tasks.find((t) => t.id === id);
+    if (!target) return;
 
-    this.tasksChange.emit(updated);
-
-    if (task) {
-      this.notify.emit({ message: `"${task.title}" deleted`, type: 'warning' });
-    }
+    this.tasks = this.tasks.filter((t) => t.id !== id);
+    this.notify.emit({ message: `"${target.title}" deleted`, type: 'warning' });
   }
 
   onToggle(id: string) {
-    const task = this.tasks.find((t) => t.id === id);
+    const target = this.tasks.find((t) => t.id === id);
+    if (!target) return;
 
-    const updated = this.tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
+    this.tasks = this.tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
 
-    this.tasksChange.emit(updated);
+    const msg = target.completed
+      ? `"${target.title}" marked as pending`
+      : `"${target.title}" completed ✓`;
 
-    if (task) {
-      const msg = task.completed ? `"${task.title}" pending` : `"${task.title}" completed ✓`;
-
-      this.notify.emit({ message: msg, type: 'success' });
-    }
+    this.notify.emit({ message: msg, type: 'success' });
   }
 
-  onUpdate(task: Task) {
-    const updated = this.tasks.map((t) => (t.id === task.id ? task : t));
-
-    this.tasksChange.emit(updated);
-    this.notify.emit({ message: `"${task.title}" updated`, type: 'info' });
+  onUpdate(updated: Task) {
+    this.tasks = this.tasks.map((t) => (t.id === updated.id ? updated : t));
+    this.notify.emit({ message: `"${updated.title}" updated`, type: 'info' });
   }
 
-  getAllCount(): number {
+  get allCount(): number {
     return this.tasks.length;
   }
-
-  getPendingCount(): number {
+  get pendingCount(): number {
     return this.tasks.filter((t) => !t.completed).length;
   }
-
-  getCompletedCount(): number {
+  get completedCount(): number {
     return this.tasks.filter((t) => t.completed).length;
   }
 }

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Task } from '../../types';
 
@@ -7,6 +7,7 @@ import { Task } from '../../types';
   imports: [FormsModule],
   templateUrl: './card.html',
   styleUrl: './card.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Card {
   @Input() task!: Task;
